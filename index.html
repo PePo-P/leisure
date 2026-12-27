@@ -1,0 +1,3463 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Leisure" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <title>Leisure · 觀影閱讀錄</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE8;
+      --border: #E8E2D9;
+      --border-soft: #F1ECE4;
+      --ink: #272522;
+      --ink-secondary: #5E5850;
+      --ink-muted: #8C8479;
+      --sage: #556B59;
+      --sage-hover: #465A4A;
+      --sage-soft: #ECF2ED;
+      --sage-ink: #384C3C;
+      --ochre-bg: #F7EAD2;
+      --ochre-ink: #8C5611;
+      --terra: #C56547;
+      --terra-soft: #FBECE7;
+      --terra-ink: #9E472D;
+      --wish-bg: #FFF5E4;
+      --wish-ink: #9A631D;
+      --watching-bg: #E9F0F8;
+      --watching-ink: #2F5B88;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 2px rgba(39, 37, 34, 0.04);
+      --shadow-sm: 0 4px 16px rgba(39, 37, 34, 0.06);
+      --shadow-lg: 0 16px 40px rgba(39, 37, 34, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Layout shell: mobile-first 480px, smoothly expands on desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 88px);
+    }
+
+    @media (min-width: 720px) {
+      .app-shell {
+        padding: 24px 28px 64px;
+      }
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sage);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      border-color: #DCD4C8;
+    }
+
+    .btn-primary {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #B8B0A4;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-dot.ok { background: #4E945A; }
+    .sync-dot.syncing { background: #D49A3A; }
+    .sync-dot.err { background: var(--terra); }
+
+    /* Sample banner */
+    .sample-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: #F4EFE6;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .sample-banner button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* 3 Main Tabs (Scheme B) */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .tab-item {
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-item.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(39, 37, 34, 0.08);
+    }
+
+    .tab-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(39, 37, 34, 0.06);
+      color: var(--ink-muted);
+    }
+
+    .tab-item.active .tab-count {
+      background: var(--sage-soft);
+      color: var(--sage-ink);
+    }
+
+    /* Weekly Pick Spotlight Card */
+    .weekly-section {
+      margin-bottom: 20px;
+    }
+
+    .weekly-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .weekly-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .weekly-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage-ink);
+      background: var(--sage-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .weekly-meta-right {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .weekly-body {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .weekly-cover-wrap {
+      width: 68px;
+      height: 102px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(39, 37, 34, 0.12);
+      background: var(--surface-soft);
+    }
+
+    @media (min-width: 640px) {
+      .weekly-cover-wrap {
+        width: 78px;
+        height: 116px;
+      }
+    }
+
+    .weekly-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .weekly-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .weekly-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .weekly-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .weekly-reason {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    .weekly-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pick-btn-wish {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid #D3DFD5;
+      background: var(--sage-soft);
+      color: var(--sage-ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .pick-btn-wish.done {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .pick-btn-watched {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid #DFCFAF;
+      background: #FBF4E6;
+      color: var(--ochre-ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .pick-btn-watched.done {
+      background: #9A631A;
+      border-color: #9A631A;
+      color: #FFFFFF;
+    }
+
+    .pick-btn-swap {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .pick-btn-swap.done {
+      background: var(--terra-soft);
+      border-color: #ECC5B8;
+      color: var(--terra-ink);
+      font-weight: 600;
+    }
+
+    .watched-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .feeling-mini-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .feeling-mini-chip.selected {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .feeling-mini-chip.selected-ochre {
+      background: var(--ochre-bg);
+      border-color: #DEC18A;
+      color: var(--ochre-ink);
+      font-weight: 700;
+    }
+
+    .feeling-mini-chip.selected-terra {
+      background: var(--terra-soft);
+      border-color: #E7B6A6;
+      color: var(--terra-ink);
+      font-weight: 700;
+    }
+
+    details.manual-export-details {
+      margin-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+    }
+
+    details.manual-export-details > summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    details.manual-export-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .swap-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .reason-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .reason-chip.selected {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #FFFFFF;
+    }
+
+    /* Filter & Search Controls */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .controls-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s;
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAF8F5;
+    }
+
+    .search-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 720px) {
+      .search-group {
+        width: auto;
+        min-width: 310px;
+      }
+    }
+
+    .search-input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--sage);
+    }
+
+    .feeling-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Style C Light Poster Grid (Movie & Anime) */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .poster-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .poster-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .poster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .poster-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: #DCD3C7;
+    }
+
+    .poster-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .poster-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-overlay-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .poster-year-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(25, 24, 22, 0.58);
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .poster-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .poster-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .poster-creator {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .poster-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Style B Editorial List + Vertical Book Cover (Books Tab) */
+    .book-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .book-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .book-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: #DCD3C7;
+    }
+
+    .book-cover-wrap {
+      width: 62px;
+      height: 92px;
+      border-radius: 6px 8px 8px 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      background: var(--surface-soft);
+      box-shadow: -2px 2px 8px rgba(39, 37, 34, 0.12), inset 2px 0 0 rgba(255, 255, 255, 0.25);
+    }
+
+    @media (min-width: 640px) {
+      .book-cover-wrap {
+        width: 70px;
+        height: 104px;
+      }
+    }
+
+    .book-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .book-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .book-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .book-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .book-quote {
+      margin-top: 4px;
+      padding: 4px 0 4px 10px;
+      border-left: 2.5px solid #DED5C8;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* Fallback Typographic Cover */
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .cover-fallback-cat {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+
+    .cover-fallback-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      word-break: break-word;
+    }
+
+    .book-cover-wrap .cover-fallback,
+    .weekly-cover-wrap .cover-fallback {
+      padding: 8px 7px;
+    }
+    .book-cover-wrap .cover-fallback-title,
+    .weekly-cover-wrap .cover-fallback-title {
+      font-size: 11.5px;
+    }
+
+    .tone-0 { background: linear-gradient(150deg, #344E41 0%, #588157 100%); }
+    .tone-1 { background: linear-gradient(150deg, #2B4162 0%, #587B9C 100%); }
+    .tone-2 { background: linear-gradient(150deg, #6B4423 0%, #B98356 100%); }
+    .tone-3 { background: linear-gradient(150deg, #523D54 0%, #947196 100%); }
+    .tone-4 { background: linear-gradient(150deg, #3D5258 0%, #74969C 100%); }
+    .tone-5 { background: linear-gradient(150deg, #7A4B3A 0%, #C6866E 100%); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-masterpiece { background: var(--ochre-bg); color: var(--ochre-ink); }
+    .badge-good { background: var(--sage-soft); color: var(--sage-ink); }
+    .badge-ok { background: var(--surface-soft); color: var(--ink-secondary); }
+    .badge-nope { background: var(--terra-soft); color: var(--terra-ink); }
+    .badge-wish { background: var(--wish-bg); color: var(--wish-ink); }
+    .badge-watching { background: var(--watching-bg); color: var(--watching-ink); }
+    .badge-dropped { background: #EFECE8; color: #7C756D; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+
+    .quick-done-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid #D3DFD5;
+      background: var(--sage-soft);
+      color: var(--sage-ink);
+      cursor: pointer;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--ink-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+    }
+
+    /* Floating Add Button on mobile */
+    .fab-mobile {
+      position: fixed;
+      right: 18px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(56, 76, 60, 0.32);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 30;
+    }
+
+    @media (min-width: 720px) {
+      .fab-mobile { display: none; }
+    }
+
+    /* Modal Backdrop & Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 29, 26, 0.46);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(env(safe-area-inset-bottom, 0px) + 22px);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 20px;
+        padding: 24px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .text-input:focus, .text-area:focus {
+      border-color: var(--sage);
+    }
+
+    .text-area {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .title-search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-fetch {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #C8D7CA;
+      background: var(--sage-soft);
+      color: var(--sage-ink);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-fetch:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Online Search Results Strip */
+    .lookup-results {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 8px;
+    }
+
+    .lookup-card {
+      width: 112px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .lookup-card:hover {
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .lookup-thumb {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: var(--surface-soft);
+      object-fit: cover;
+      display: block;
+    }
+
+    .lookup-meta {
+      padding: 6px 7px;
+    }
+
+    .lookup-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.3;
+    }
+
+    .lookup-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Segmented choice chips in form */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .choice-btn {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .choice-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .choice-btn.active-ochre {
+      background: var(--ochre-bg);
+      border-color: #DEC18A;
+      color: var(--ochre-ink);
+      font-weight: 700;
+    }
+
+    .choice-btn.active-terra {
+      background: var(--terra-soft);
+      border-color: #E7B6A6;
+      color: var(--terra-ink);
+      font-weight: 700;
+    }
+
+    .cover-preview-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cover-mini {
+      width: 44px;
+      height: 64px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .cover-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #ECC5B8;
+      background: var(--terra-soft);
+      color: var(--terra-ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Settings / Database Modal sections */
+    .settings-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .settings-box h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .settings-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .export-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .export-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .export-btn span {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Detail view inside modal */
+    .detail-hero {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .detail-cover {
+      width: 96px;
+      height: 144px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-note-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+      transform: translateX(-50%) translateY(20px);
+      background: #272522;
+      color: #FAF8F5;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="brand-mark">
+          <img src="icon.png" alt="Leisure" onerror="this.remove(); document.getElementById('brand-mark').textContent='L';" />
+        </div>
+        <div>
+          <div class="brand-title">Leisure</div>
+          <div class="brand-sub" id="stats-subtitle">電影 · 動畫 · 書</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="openSettingsModal()" title="資料庫與同步設定">
+          <span class="sync-dot" id="sync-dot"></span>
+          <span id="sync-label">資料庫</span>
+        </button>
+        <button class="btn-primary" onclick="openEditorModal()">＋ 新增</button>
+      </div>
+    </header>
+
+    <!-- Starter Sample Data Banner (auto-hides once cleared) -->
+    <div class="sample-banner hidden" id="sample-banner">
+      <span>目前顯示緊幾套示範紀錄（方便你先試玩介面），隨時可以一鍵清空開始記自己嘅清單。</span>
+      <button onclick="clearSampleItems()">清空示範資料</button>
+    </div>
+
+    <!-- Scheme B: Minimalist 3 Main Tabs -->
+    <nav class="tabs-bar" role="tablist" aria-label="分類分頁">
+      <button class="tab-item active" id="tab-movie" onclick="switchTab('movie')" role="tab">
+        <span>🎬 電影</span>
+        <span class="tab-count" id="count-movie">0</span>
+      </button>
+      <button class="tab-item" id="tab-anime" onclick="switchTab('anime')" role="tab">
+        <span>⚡ 動畫</span>
+        <span class="tab-count" id="count-anime">0</span>
+      </button>
+      <button class="tab-item" id="tab-book" onclick="switchTab('book')" role="tab">
+        <span>📖 書</span>
+        <span class="tab-count" id="count-book">0</span>
+      </button>
+    </nav>
+
+    <!-- Weekly Pick Spotlight (1 tailored pick for current tab) -->
+    <section class="weekly-section" id="weekly-section"></section>
+
+    <!-- Status Filters + Search -->
+    <section class="controls-bar">
+      <div class="filter-pills" id="status-pills"></div>
+      <div class="search-group">
+        <input type="search" id="search-input" class="search-input" placeholder="搜尋片名、作者、標籤或感想…" oninput="onSearchInput(this.value)" />
+        <select id="feeling-filter" class="feeling-select" onchange="onFeelingFilter(this.value)" aria-label="按感覺篩選">
+          <option value="all">全部感覺</option>
+          <option value="masterpiece">🌟 神作</option>
+          <option value="good">👍 幾好睇</option>
+          <option value="ok">🙂 普通</option>
+          <option value="nope">🙅 唔啱睇</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Main Library Content -->
+    <main id="library-container"></main>
+  </div>
+
+  <!-- Mobile Floating Add Button -->
+  <button class="fab-mobile" onclick="openEditorModal()">＋ 記一筆</button>
+
+  <!-- Detail View Modal -->
+  <div class="modal-backdrop" id="detail-modal" onclick="backdropClose(event, 'detail-modal')">
+    <div class="modal-sheet" id="detail-sheet"></div>
+  </div>
+
+  <!-- Add / Edit Item Modal -->
+  <div class="modal-backdrop" id="editor-modal" onclick="backdropClose(event, 'editor-modal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="editor-heading">新增紀錄</h2>
+        <button class="close-btn" onclick="closeModal('editor-modal')" aria-label="關閉">×</button>
+      </div>
+
+      <div class="form-grid">
+        <!-- Category -->
+        <div>
+          <label class="field-label">分類</label>
+          <div class="choice-grid-3" id="form-cat-choices">
+            <button type="button" class="choice-btn" data-cat="movie" onclick="setFormCat('movie')">🎬 電影</button>
+            <button type="button" class="choice-btn" data-cat="anime" onclick="setFormCat('anime')">⚡ 動畫</button>
+            <button type="button" class="choice-btn" data-cat="book" onclick="setFormCat('book')">📖 書</button>
+          </div>
+        </div>
+
+        <!-- Title + Auto Online Metadata & Cover Cycle -->
+        <div>
+          <label class="field-label" for="f-title">名稱（必填 · 輸入後會自動搵封面同基本資料）</label>
+          <div class="title-search-row">
+            <input id="f-title" class="text-input" type="text" placeholder="輸入電影、動畫或書名…" oninput="onEditorTitleInput()" />
+            <button type="button" class="btn-fetch" id="btn-fetch-meta" onclick="cycleCoverCandidate()">🔄 換封面</button>
+          </div>
+          <div id="lookup-status" style="font-size:12px;color:var(--ink-muted);margin-top:5px;"></div>
+          <div id="lookup-results" class="lookup-results hidden"></div>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="field-label">狀態</label>
+          <div class="choice-grid" id="form-status-choices">
+            <button type="button" class="choice-btn" data-status="wish" onclick="setFormStatus('wish')">🔖 想睇</button>
+            <button type="button" class="choice-btn" data-status="watching" onclick="setFormStatus('watching')">▶ 睇緊</button>
+            <button type="button" class="choice-btn" data-status="done" onclick="setFormStatus('done')">✓ 已睇</button>
+            <button type="button" class="choice-btn" data-status="dropped" onclick="setFormStatus('dropped')">✕ 棄坑</button>
+          </div>
+        </div>
+
+        <!-- No-Score Feeling Selector -->
+        <div id="feeling-field-wrap">
+          <label class="field-label">感覺評價（免打分，輕鬆揀）</label>
+          <div class="choice-grid" id="form-feeling-choices">
+            <button type="button" class="choice-btn" data-feeling="masterpiece" onclick="setFormFeeling('masterpiece')">🌟 神作</button>
+            <button type="button" class="choice-btn" data-feeling="good" onclick="setFormFeeling('good')">👍 幾好睇</button>
+            <button type="button" class="choice-btn" data-feeling="ok" onclick="setFormFeeling('ok')">🙂 普通</button>
+            <button type="button" class="choice-btn" data-feeling="nope" onclick="setFormFeeling('nope')">🙅 唔啱睇</button>
+          </div>
+        </div>
+
+        <!-- Creator + Year / Date -->
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="f-creator" id="lbl-creator">導演 / 製作</label>
+            <input id="f-creator" class="text-input" type="text" placeholder="自動搜尋或手動填" oninput="markFieldManual('creator')" />
+          </div>
+          <div>
+            <label class="field-label" for="f-year">年份</label>
+            <input id="f-year" class="text-input" type="text" inputmode="numeric" placeholder="自動搜尋" oninput="markFieldManual('year')" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="f-date">完成 / 記錄日期</label>
+            <input id="f-date" class="text-input" type="date" />
+          </div>
+          <div>
+            <label class="field-label" for="f-tags">風格標籤（逗號分隔）</label>
+            <input id="f-tags" class="text-input" type="text" placeholder="自動搜尋或手動填" oninput="markFieldManual('tags')" />
+          </div>
+        </div>
+
+        <!-- Review / Reflection -->
+        <div>
+          <label class="field-label" for="f-note">觀後感 / 讀後感 / 備忘</label>
+          <textarea id="f-note" class="text-area" placeholder="寫低你嘅感想、鍾意嘅橋段，或者點解想睇…"></textarea>
+        </div>
+
+        <!-- Cover URL + Mini Preview -->
+        <div>
+          <label class="field-label" for="f-cover">封面 / 海報圖片網址（已自動搜尋；唔啱心水可撳上面「🔄 換封面」）</label>
+          <div class="cover-preview-row">
+            <div class="cover-mini" id="f-cover-preview"></div>
+            <input id="f-cover" class="text-input" type="url" placeholder="https://…" oninput="markFieldManual('cover'); renderFormCoverPreview()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-danger hidden" id="btn-delete-item" onclick="deleteEditingItem()">刪除紀錄</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button type="button" class="btn-secondary" onclick="closeModal('editor-modal')">取消</button>
+          <button type="button" class="btn-primary" onclick="saveEditorItem()">儲存紀錄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Database, Export & GitHub Gist Sync Modal -->
+  <div class="modal-backdrop" id="settings-modal" onclick="backdropClose(event, 'settings-modal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>資料庫與跨裝置同步</h2>
+        <button class="close-btn" onclick="closeModal('settings-modal')" aria-label="關閉">×</button>
+      </div>
+
+      <!-- Auto Daily Local Database + Optional Manual Export -->
+      <div class="settings-box">
+        <h3>📂 每日自動寫入本機 Database（免手動撳制）</h3>
+        <p class="settings-desc">每次修改紀錄都會即時自動備份到雲端 Secret Gist（同時寫入 JSON 同 CSV）；電腦端亦設有每日定時排程（<code>Leisure\sync-daily-db.ps1</code>），每日自動主動將最新紀錄寫入你電腦 <code>Leisure\database\</code>（包含 <strong>Excel 開到嘅 CSV</strong>、<strong>Markdown 筆記</strong> 同 <strong>JSON</strong>），以後轉任何平台都隨時拎得走。</p>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--sage-soft);color:var(--sage-ink);font-size:12.5px;line-height:1.5;">
+          <div><strong>自動寫入排程：</strong>每日 1 次自動寫入 <code>Leisure\database\</code>（部署配對雲端後啟用）</div>
+          <div><strong>輸出格式：</strong><code>leisure-db.csv</code> · <code>leisure-notes.md</code> · <code>leisure-db.json</code></div>
+        </div>
+
+        <details class="manual-export-details">
+          <summary>
+            <span>進階：即時手動下載／匯入備份</span>
+            <span style="font-size:12px;color:var(--ink-muted);">展開 ▾</span>
+          </summary>
+          <div style="margin-top:10px;">
+            <div class="export-grid">
+              <button type="button" class="export-btn" onclick="exportCSV()">
+                📊 下載 CSV 試算表
+                <span>Excel / Sheets 開中文無亂碼</span>
+              </button>
+              <button type="button" class="export-btn" onclick="exportMarkdown()">
+                📝 下載 Markdown
+                <span>Notion / Obsidian 閱讀筆記</span>
+              </button>
+              <button type="button" class="export-btn" onclick="exportJSON()">
+                💾 下載 JSON 完整檔
+                <span>含推介歷史與完整結構</span>
+              </button>
+              <button type="button" class="export-btn" onclick="triggerImport()">
+                📥 匯入 JSON / CSV
+                <span>還原備份或由試算表匯入</span>
+              </button>
+            </div>
+            <input type="file" id="import-file-input" accept=".json,.csv" class="hidden" onchange="handleImportFile(event)" />
+            <div style="margin-top:10px;">
+              <button type="button" class="btn-secondary" style="width:100%;" onclick="copyTasteSummary()">📋 複製個人品味摘要（方便直接貼俾 AI 傾）</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Secret Gist Sync -->
+      <div class="settings-box">
+        <h3>☁️ 手機 ↔ 電腦免費雲端同步（GitHub Secret Gist）</h3>
+        <p class="settings-desc">同步時會自動同時寫入 <code>leisure-db.json</code> 同 Excel 開到嘅 <code>leisure-db.csv</code> 到你私人嘅 Secret Gist，亦係星期五傍晚 6:00 自動推送每週 3 選推介嘅橋樑。</p>
+
+        <div class="form-grid" style="gap:10px;">
+          <div>
+            <label class="field-label" for="sync-token">GitHub Token（只勾選 gist 權限）或貼上配對碼</label>
+            <input id="sync-token" class="text-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_... 或直接貼入 TOKEN|GIST_ID" oninput="handlePairingPaste(this.value)" />
+          </div>
+          <div>
+            <label class="field-label" for="sync-gist-id">Secret Gist ID（第一部機留空會自動建立）</label>
+            <input id="sync-gist-id" class="text-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="自動建立，或貼入另一部機嘅 Gist ID" oninput="handlePairingPaste(this.value)" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-primary" onclick="saveAndSyncGist()">儲存並同步</button>
+            <button type="button" class="btn-secondary" onclick="syncFromGist(true)">立即拉取雲端</button>
+            <button type="button" class="btn-secondary" id="btn-copy-pair" onclick="copyPairingCode()">複製配對碼</button>
+            <button type="button" class="btn-danger" style="margin-left:auto;" onclick="disconnectSync()">解除連線</button>
+          </div>
+          <div id="sync-detail-msg" style="font-size:12px;color:var(--ink-muted);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       CONSTANTS & STORAGE KEYS
+       ============================================================ */
+    const DB_KEY = 'leisure_db_v1';
+    const SYNC_KEY = 'leisure_syncConfig_v1';
+
+    const CAT_META = {
+      movie: { label: '電影', icon: '🎬', creatorLabel: '導演', searchHint: '例如：花樣年華 / Interstellar' },
+      anime: { label: '動畫', icon: '⚡', creatorLabel: '製作 / 原作', searchHint: '例如：葬送的芙莉蓮 / Frieren' },
+      book:  { label: '書',   icon: '📖', creatorLabel: '作者', searchHint: '例如：原子習慣 / 被討厭的勇氣' }
+    };
+
+    const STATUS_META = {
+      wish:     { label: '想睇', cls: 'badge-wish' },
+      watching: { label: '睇緊', cls: 'badge-watching' },
+      done:     { label: '已睇', cls: 'badge-good' },
+      dropped:  { label: '棄坑', cls: 'badge-dropped' }
+    };
+
+    const FEELING_META = {
+      masterpiece: { label: '🌟 神作', short: '神作', cls: 'badge-masterpiece' },
+      good:        { label: '👍 幾好睇', short: '幾好睇', cls: 'badge-good' },
+      ok:          { label: '🙂 普通', short: '普通', cls: 'badge-ok' },
+      nope:        { label: '🙅 唔啱睇', short: '唔啱睇', cls: 'badge-nope' }
+    };
+
+    const SWAP_REASONS = ['類型唔啱', '暫時冇興趣', '風格唔啱'];
+
+    const GENRE_ZH_MAP = {
+      'action': '動作', 'adventure': '冒險', 'animation': '動畫', 'anime': '動畫',
+      'comedy': '喜劇', 'crime': '犯罪', 'documentary': '紀錄片', 'drama': '劇情',
+      'family': '家庭', 'fantasy': '奇幻', 'history': '歷史', 'horror': '恐怖',
+      'music': '音樂', 'mystery': '懸疑', 'romance': '愛情', 'sci-fi': '科幻',
+      'science fiction': '科幻', 'slice of life': '日常', 'sports': '運動',
+      'supernatural': '超自然', 'thriller': '驚悚', 'suspense': '懸疑',
+      'fiction': '小說', 'psychology': '心理', 'self-help': '自我成長',
+      'biography & autobiography': '傳記', 'biography': '傳記', 'business & economics': '商業',
+      'business': '商業', 'philosophy': '哲學', 'science': '科學', 'technology': '科技',
+      'award winning': '口碑佳作', 'gourmet': '美食', 'mecha': '機甲'
+    };
+
+    function localizeTag(tag) {
+      const clean = String(tag || '').trim();
+      if (!clean) return '';
+      const mapped = GENRE_ZH_MAP[clean.toLowerCase()];
+      return mapped || clean;
+    }
+
+    /* ============================================================
+       INITIAL STARTER STATE (PRIVATE DATA LIVES IN SECRET GIST)
+       ============================================================ */
+    function createDefaultState() {
+      const now = Date.now();
+      return {
+        schemaVersion: 2,
+        updatedAt: now,
+        scheduleInfo: '逢星期五 18:00 自動更新',
+        weeklyPicks: {
+          weekLabel: '等待同步本週推介',
+          updatedAt: now,
+          picks: {
+            movie: {
+              id: 'wp-default-movie',
+              category: 'movie',
+              title: '完美的日子',
+              searchQuery: 'Perfect Days',
+              creator: 'Wim Wenders',
+              year: '2023',
+              tags: ['治癒', '日常'],
+              reason: '配對雲端 Secret Gist 後，逢星期五 18:00 會自動推送為你度身訂造嘅電影推介。',
+              cover: '',
+              decision: 'pending',
+              swapReason: '',
+              addedItemId: ''
+            },
+            anime: {
+              id: 'wp-default-anime',
+              category: 'anime',
+              title: 'Vivy -Fluorite Eye\'s Song-',
+              searchQuery: 'Vivy Fluorite Eyes Song',
+              creator: 'WIT STUDIO',
+              year: '2021',
+              tags: ['科幻', '音樂'],
+              reason: '配對雲端 Secret Gist 後，逢星期五 18:00 會自動推送為你度身訂造嘅動畫推介。',
+              cover: '',
+              decision: 'pending',
+              swapReason: '',
+              addedItemId: ''
+            },
+            book: {
+              id: 'wp-default-book',
+              category: 'book',
+              title: '克拉拉與太陽',
+              searchQuery: '克拉拉與太陽',
+              creator: '石黑一雄',
+              year: '2021',
+              tags: ['科幻文學', '治癒'],
+              reason: '配對雲端 Secret Gist 後，逢星期五 18:00 會自動推送為你度身訂造嘅書單推介。',
+              cover: '',
+              decision: 'pending',
+              swapReason: '',
+              addedItemId: ''
+            }
+          }
+        },
+        pickHistory: [],
+        items: []
+      };
+    }
+
+    /* ============================================================
+       STATE & PERSISTENCE
+       ============================================================ */
+    let state = loadState();
+    let activeTab = 'anime';
+    let statusFilter = 'all';
+    let feelingFilter = 'all';
+    let searchQuery = '';
+
+    // Editor form state
+    let editingId = null;
+    let formCat = 'movie';
+    let formStatus = 'done';
+    let formFeeling = 'good';
+    let titleLookupTimer = null;
+    let lookupSeq = 0;
+    let lookupCandidates = [];
+    let lookupIndex = -1;
+    let lastLookupKey = '';
+    let autoFilled = { creator: false, year: false, tags: false, cover: false };
+
+    // Sync runtime
+    let syncTimer = null;
+    let isSyncing = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          schemaVersion: parsed.schemaVersion || 2,
+          updatedAt: parsed.updatedAt || Date.now(),
+          scheduleInfo: parsed.scheduleInfo || def.scheduleInfo,
+          weeklyPicks: parsed.weeklyPicks && parsed.weeklyPicks.picks ? parsed.weeklyPicks : def.weeklyPicks,
+          pickHistory: Array.isArray(parsed.pickHistory) ? parsed.pickHistory : [],
+          items: Array.isArray(parsed.items) ? parsed.items.map(normalizeItem) : []
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function normalizeItem(it) {
+      return {
+        id: it.id || uid(),
+        category: ['movie', 'anime', 'book'].includes(it.category) ? it.category : 'movie',
+        title: String(it.title || '').trim(),
+        creator: String(it.creator || '').trim(),
+        year: String(it.year || '').trim(),
+        status: ['wish', 'watching', 'done', 'dropped'].includes(it.status) ? it.status : 'done',
+        feeling: ['masterpiece', 'good', 'ok', 'nope', ''].includes(it.feeling) ? it.feeling : '',
+        date: String(it.date || '').trim(),
+        tags: Array.isArray(it.tags) ? it.tags : String(it.tags || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        note: String(it.note || ''),
+        cover: String(it.cover || '').trim(),
+        searchQuery: it.searchQuery || '',
+        createdAt: it.createdAt || Date.now(),
+        isSample: Boolean(it.isSample)
+      };
+    }
+
+    function saveState(skipCloud) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
+      if (!skipCloud) scheduleCloudPush();
+    }
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_KEY);
+        if (!raw) return { token: '', gistId: '' };
+        const parsed = JSON.parse(raw);
+        return {
+          token: sanitizeToken(parsed.token || ''),
+          gistId: sanitizeToken(parsed.gistId || '')
+        };
+      } catch (e) {
+        return { token: '', gistId: '' };
+      }
+    }
+
+    function saveSyncConfig(cfg) {
+      localStorage.setItem(SYNC_KEY, JSON.stringify({
+        token: sanitizeToken(cfg.token || ''),
+        gistId: sanitizeToken(cfg.gistId || '')
+      }));
+    }
+
+    function sanitizeToken(str) {
+      return String(str || '').replace(/[\s\u200B-\u200D\uFEFF\u200E\u200F]/g, '');
+    }
+
+    function uid() {
+      return 'it_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function toneIndex(str) {
+      let h = 0;
+      const s = String(str || 'L');
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return h % 6;
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* ============================================================
+       ONLINE FREE METADATA & COVER LOOKUP (AUTO + MULTI-SOURCE)
+       ============================================================ */
+    async function resolveCrossLangTitle(query) {
+      // If query has Chinese characters, resolve English & Japanese titles via zh.wikipedia for high-accuracy poster/anime hits
+      if (!/[\u4e00-\u9fff]/.test(query)) return { en: '', ja: '', wikiThumb: '' };
+      try {
+        const res = await fetch(`https://zh.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=2&prop=langlinks|pageimages&lllimit=40&pithumbsize=600&format=json&origin=*`);
+        if (!res.ok) return { en: '', ja: '', wikiThumb: '' };
+        const json = await res.json();
+        const pages = json.query && json.query.pages ? Object.values(json.query.pages).sort((a, b) => (a.index || 9) - (b.index || 9)) : [];
+        let en = '', ja = '', wikiThumb = '';
+        for (const p of pages) {
+          if (!wikiThumb && p.thumbnail && p.thumbnail.source) wikiThumb = p.thumbnail.source;
+          const links = p.langlinks || [];
+          for (const l of links) {
+            if (!en && l.lang === 'en') en = l['*'].replace(/\s*\([^)]*\)\s*$/, '').trim();
+            if (!ja && l.lang === 'ja') ja = l['*'].replace(/\s*\([^)]*\)\s*$/, '').trim();
+          }
+          if (en || ja) break;
+        }
+        return { en, ja, wikiThumb };
+      } catch (e) {
+        return { en: '', ja: '', wikiThumb: '' };
+      }
+    }
+
+    function dedupeCandidates(list) {
+      const seen = new Set();
+      const out = [];
+      for (const r of list) {
+        if (!r || !r.cover) continue;
+        const key = r.cover.replace(/^https?:/i, '').replace(/&edge=curl/i, '');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({
+          ...r,
+          tags: Array.from(new Set((r.tags || []).map(localizeTag).filter(Boolean))).slice(0, 3)
+        });
+      }
+      return out;
+    }
+
+    async function fetchCoverCandidates(category, query) {
+      const q = String(query || '').trim();
+      if (!q) return [];
+      const collected = [];
+      const cross = await resolveCrossLangTitle(q);
+
+      if (category === 'anime') {
+        const queries = Array.from(new Set([cross.ja, cross.en, q].filter(Boolean)));
+        // 1. AniList GraphQL (fast, clean, high-res posters + studios + genres)
+        for (const term of queries.slice(0, 2)) {
+          try {
+            const res = await fetch('https://graphql.anilist.co', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                query: `query ($s: String) { Page(perPage: 6) { media(search: $s, type: ANIME) { title { native romaji english } seasonYear genres studios(isMain: true) { nodes { name } } coverImage { extraLarge large } } } }`,
+                variables: { s: term }
+              })
+            });
+            if (res.ok) {
+              const json = await res.json();
+              const media = (json.data && json.data.Page && json.data.Page.media) || [];
+              media.forEach(a => {
+                collected.push({
+                  title: (a.title && (a.title.native || a.title.english || a.title.romaji)) || q,
+                  creator: (a.studios && a.studios.nodes && a.studios.nodes[0] && a.studios.nodes[0].name) || '',
+                  year: a.seasonYear ? String(a.seasonYear) : '',
+                  tags: (a.genres || []).slice(0, 3),
+                  cover: (a.coverImage && (a.coverImage.extraLarge || a.coverImage.large)) || ''
+                });
+              });
+            }
+          } catch (e) {}
+          if (collected.length >= 4) break;
+        }
+
+        // 2. Jikan / MyAnimeList (gives extra alternate poster artworks!)
+        for (const term of queries.slice(0, 2)) {
+          try {
+            const res = await fetch(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(term)}&limit=6`);
+            if (res.ok) {
+              const json = await res.json();
+              (json.data || []).forEach(a => {
+                collected.push({
+                  title: a.title_japanese || a.title,
+                  creator: (a.studios && a.studios[0] && a.studios[0].name) || '',
+                  year: a.year ? String(a.year) : (a.aired && a.aired.prop && a.aired.prop.from && a.aired.prop.from.year ? String(a.aired.prop.from.year) : ''),
+                  tags: (a.genres || []).slice(0, 3).map(g => g.name),
+                  cover: (a.images && a.images.jpg && (a.images.jpg.large_image_url || a.images.jpg.image_url)) || ''
+                });
+              });
+            }
+          } catch (e) {}
+          if (collected.length >= 6) break;
+        }
+      }
+
+      if (category === 'book') {
+        const queries = Array.from(new Set([q, cross.en].filter(Boolean)));
+        // 1. Google Books API (supports Chinese & English covers + author + year)
+        for (const term of queries) {
+          try {
+            const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(term)}&maxResults=6`);
+            if (res.ok) {
+              const json = await res.json();
+              (json.items || []).forEach(b => {
+                const info = b.volumeInfo || {};
+                const img = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || '') : '';
+                if (!img) return;
+                collected.push({
+                  title: info.title || q,
+                  creator: Array.isArray(info.authors) ? info.authors.join('、') : '',
+                  year: info.publishedDate ? String(info.publishedDate).slice(0, 4) : '',
+                  tags: Array.isArray(info.categories) ? info.categories.slice(0, 2) : [],
+                  cover: img.replace(/^http:/i, 'https:').replace(/&edge=curl/i, '').replace(/zoom=1/i, 'zoom=2')
+                });
+              });
+            }
+          } catch (e) {}
+        }
+
+        // 2. Open Library (more book cover editions for「換封面」)
+        for (const term of queries) {
+          try {
+            const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(term)}&limit=6`);
+            if (res.ok) {
+              const json = await res.json();
+              (json.docs || []).filter(d => d.cover_i).forEach(d => {
+                collected.push({
+                  title: d.title || q,
+                  creator: Array.isArray(d.author_name) ? d.author_name.slice(0, 2).join('、') : '',
+                  year: d.first_publish_year ? String(d.first_publish_year) : '',
+                  tags: Array.isArray(d.subject) ? d.subject.slice(0, 2) : [],
+                  cover: `https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`
+                });
+              });
+            }
+          } catch (e) {}
+          if (collected.length >= 8) break;
+        }
+      }
+
+      if (category === 'movie') {
+        const searchPairs = [
+          { term: q, country: 'hk' },
+          { term: q, country: 'tw' }
+        ];
+        if (cross.en && cross.en.toLowerCase() !== q.toLowerCase()) {
+          searchPairs.push({ term: cross.en, country: 'hk' });
+          searchPairs.push({ term: cross.en, country: 'us' });
+        } else {
+          searchPairs.push({ term: q, country: 'us' });
+        }
+
+        for (const sp of searchPairs) {
+          try {
+            const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(sp.term)}&media=movie&entity=movie&country=${sp.country}&limit=6`);
+            if (res.ok) {
+              const json = await res.json();
+              (json.results || []).forEach(m => {
+                if (!m.artworkUrl100) return;
+                collected.push({
+                  title: m.trackName || q,
+                  creator: m.artistName || '',
+                  year: m.releaseDate ? String(m.releaseDate).slice(0, 4) : '',
+                  tags: m.primaryGenreName ? [m.primaryGenreName] : [],
+                  cover: m.artworkUrl100.replace(/100x100bb/i, '600x900bb')
+                });
+              });
+            }
+          } catch (e) {}
+          if (collected.length >= 8) break;
+        }
+      }
+
+      // Universal Wikipedia PageImage fallback / extra cover option
+      if (cross.wikiThumb) {
+        collected.push({ title: q, creator: '', year: '', tags: [], cover: cross.wikiThumb });
+      }
+      if (collected.length < 3) {
+        try {
+          const res = await fetch(`https://zh.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=pageimages&pithumbsize=600&format=json&origin=*`);
+          if (res.ok) {
+            const json = await res.json();
+            const pages = json.query && json.query.pages ? Object.values(json.query.pages) : [];
+            pages.filter(p => p.thumbnail && p.thumbnail.source).forEach(p => {
+              collected.push({ title: p.title, creator: '', year: '', tags: [], cover: p.thumbnail.source });
+            });
+          }
+        } catch (e) {}
+      }
+
+      return dedupeCandidates(collected).slice(0, 10);
+    }
+
+    // Fast AniList GraphQL batch hydrator + weekly picks cover hydrator
+    async function hydrateMissingCovers() {
+      if (!navigator.onLine) return;
+      let anyChanged = false;
+
+      // 1. Hydrate weekly picks first (immediate visual spotlight!)
+      const picks = state.weeklyPicks && state.weeklyPicks.picks ? state.weeklyPicks.picks : {};
+      for (const cat of ['movie', 'anime', 'book']) {
+        const p = picks[cat];
+        if (p && !p.cover && (p.searchQuery || p.title)) {
+          const results = await fetchCoverCandidates(cat, p.searchQuery || p.title);
+          if (results.length && results[0].cover) {
+            p.cover = results[0].cover;
+            anyChanged = true;
+          }
+        }
+      }
+      if (anyChanged) {
+        saveState(true);
+        renderWeeklySpotlight();
+      }
+
+      // 2. Batch-hydrate imported anime items missing covers via AniList GraphQL aliases (8 per request!)
+      const missingAnime = state.items.filter(it => it.category === 'anime' && !it.cover && (it.searchQuery || it.title));
+      if (!missingAnime.length) return;
+
+      const chunkSize = 8;
+      let hydratedCount = 0;
+
+      for (let start = 0; start < missingAnime.length; start += chunkSize) {
+        const chunk = missingAnime.slice(start, start + chunkSize);
+        const queryParts = chunk.map((it, idx) => {
+          const qSafe = JSON.stringify(it.searchQuery || it.title);
+          return `a${idx}: Media(search: ${qSafe}, type: ANIME) { seasonYear genres studios(isMain: true) { nodes { name } } coverImage { extraLarge large } }`;
+        });
+        try {
+          const res = await fetch('https://graphql.anilist.co', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ query: `query { ${queryParts.join(' ')} }` })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const data = json.data || {};
+            let batchChanged = false;
+            chunk.forEach((it, idx) => {
+              const m = data['a' + idx];
+              if (!m) return;
+              const img = m.coverImage && (m.coverImage.extraLarge || m.coverImage.large);
+              if (img && !it.cover) { it.cover = img; batchChanged = true; hydratedCount++; }
+              const studio = m.studios && m.studios.nodes && m.studios.nodes[0] && m.studios.nodes[0].name;
+              if (studio && !it.creator) { it.creator = studio; batchChanged = true; }
+              if (m.seasonYear && !it.year) { it.year = String(m.seasonYear); batchChanged = true; }
+              if ((!it.tags || !it.tags.length) && Array.isArray(m.genres) && m.genres.length) {
+                it.tags = Array.from(new Set(m.genres.map(localizeTag).filter(Boolean))).slice(0, 3);
+                batchChanged = true;
+              }
+            });
+            if (batchChanged) {
+              saveState(true);
+              renderLibrary();
+            }
+          }
+        } catch (e) {}
+        // Gentle pause between batches to respect public API rate limits
+        if (start + chunkSize < missingAnime.length) {
+          await new Promise(r => setTimeout(r, 450));
+        }
+      }
+
+      if (hydratedCount > 0) {
+        saveState(false); // sync updated covers to Secret Gist once ready
+      }
+    }
+
+    /* ============================================================
+       RENDERING
+       ============================================================ */
+    function coverHtml(item, catLabel) {
+      const tone = 'tone-' + toneIndex(item.title);
+      const fallback = `
+        <div class="cover-fallback ${tone}">
+          <span class="cover-fallback-cat">${esc(catLabel)}</span>
+          <span class="cover-fallback-title">${esc(item.title)}</span>
+        </div>
+      `;
+      if (!item.cover) return fallback;
+      return `${fallback}<img src="${esc(item.cover)}" alt="${esc(item.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.remove()" />`;
+    }
+
+    function renderAll() {
+      renderHeaderAndTabs();
+      renderWeeklySpotlight();
+      renderStatusPills();
+      renderLibrary();
+      renderSyncIndicator();
+    }
+
+    function renderHeaderAndTabs() {
+      const counts = { movie: 0, anime: 0, book: 0 };
+      let wishCount = 0;
+      let doneCount = 0;
+      let hasSample = false;
+
+      state.items.forEach(it => {
+        if (counts[it.category] !== undefined) counts[it.category]++;
+        if (it.status === 'wish') wishCount++;
+        if (it.status === 'done') doneCount++;
+        if (it.isSample) hasSample = true;
+      });
+
+      document.getElementById('count-movie').textContent = counts.movie;
+      document.getElementById('count-anime').textContent = counts.anime;
+      document.getElementById('count-book').textContent = counts.book;
+      document.getElementById('stats-subtitle').textContent = `已睇 ${doneCount} · 想睇 ${wishCount}`;
+
+      ['movie', 'anime', 'book'].forEach(cat => {
+        document.getElementById('tab-' + cat).classList.toggle('active', activeTab === cat);
+      });
+
+      document.getElementById('sample-banner').classList.toggle('hidden', !hasSample);
+    }
+
+    function renderWeeklySpotlight() {
+      const host = document.getElementById('weekly-section');
+      const pick = state.weeklyPicks && state.weeklyPicks.picks ? state.weeklyPicks.picks[activeTab] : null;
+      if (!pick) {
+        host.innerHTML = '';
+        return;
+      }
+
+      const meta = CAT_META[activeTab];
+      const subParts = [pick.creator, pick.year].filter(Boolean).join(' · ');
+      const isAccepted = pick.decision === 'accepted';
+      const isWatched = pick.decision === 'watched';
+      const isRejected = pick.decision === 'rejected';
+
+      const linkedItem = pick.addedItemId ? state.items.find(x => x.id === pick.addedItemId) : null;
+
+      const watchedBar = isWatched ? `
+        <div class="watched-bar">
+          <span>已放入資料庫（已睇）· 順手揀感覺：</span>
+          ${Object.entries(FEELING_META).map(([fk, fm]) => {
+            const active = linkedItem && linkedItem.feeling === fk;
+            const cls = active ? (fk === 'masterpiece' ? 'selected-ochre' : (fk === 'nope' ? 'selected-terra' : 'selected')) : '';
+            return `<button type="button" class="feeling-mini-chip ${cls}" onclick="setWatchedPickFeeling('${activeTab}', '${fk}')">${fm.label}</button>`;
+          }).join('')}
+          ${linkedItem ? `<button type="button" class="feeling-mini-chip" onclick="openEditorModal('${linkedItem.id}', { focusNote: true })">✎ 寫感想</button>` : ''}
+        </div>
+      ` : '';
+
+      const swapReasonBar = isRejected ? `
+        <div class="swap-reasons">
+          <span>已記低，下星期五 6:00 換過套俾你 · 順手揀個原因（選填）：</span>
+          ${SWAP_REASONS.map(r => `
+            <button type="button" class="reason-chip ${pick.swapReason === r ? 'selected' : ''}" onclick="setSwapReason('${activeTab}', '${r}')">${r}</button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      host.innerHTML = `
+        <div class="weekly-card">
+          <div class="weekly-header">
+            <span class="weekly-kicker">✨ 本週${meta.label}推介</span>
+            <span class="weekly-meta-right">${esc(state.scheduleInfo || '逢星期五 18:00 更新')}</span>
+          </div>
+          <div class="weekly-body">
+            <div class="weekly-cover-wrap">
+              ${coverHtml(pick, meta.label)}
+            </div>
+            <div class="weekly-info">
+              <div class="weekly-title">${esc(pick.title)}</div>
+              ${subParts ? `<div class="weekly-sub">${esc(subParts)}</div>` : ''}
+              <div class="weekly-reason">${esc(pick.reason)}</div>
+              ${pick.tags && pick.tags.length ? `
+                <div class="tag-row">
+                  ${pick.tags.map(t => `<span class="tag-chip">#${esc(t)}</span>`).join('')}
+                </div>
+              ` : ''}
+              <div class="weekly-actions">
+                <button type="button" class="pick-btn-wish ${isAccepted ? 'done' : ''}" onclick="acceptWeeklyPick('${activeTab}')">
+                  ${isAccepted ? '✓ 已入想睇' : '＋ 想睇'}
+                </button>
+                <button type="button" class="pick-btn-watched ${isWatched ? 'done' : ''}" onclick="watchedWeeklyPick('${activeTab}')">
+                  ${isWatched ? '✓ 已睇（已入庫）' : '✓ 已睇'}
+                </button>
+                <button type="button" class="pick-btn-swap ${isRejected ? 'done' : ''}" onclick="rejectWeeklyPick('${activeTab}')">
+                  ${isRejected ? '↺ 下週換新' : '換走佢'}
+                </button>
+              </div>
+            </div>
+          </div>
+          ${watchedBar}
+          ${swapReasonBar}
+        </div>
+      `;
+    }
+
+    function renderStatusPills() {
+      const catItems = state.items.filter(it => it.category === activeTab);
+      const c = { all: catItems.length, wish: 0, watching: 0, done: 0, dropped: 0 };
+      catItems.forEach(it => { if (c[it.status] !== undefined) c[it.status]++; });
+
+      const defs = [
+        ['all', '全部'],
+        ['wish', '想睇'],
+        ['watching', '睇緊'],
+        ['done', '已睇'],
+        ['dropped', '棄坑']
+      ];
+
+      document.getElementById('status-pills').innerHTML = defs.map(([k, lbl]) => `
+        <button type="button" class="pill-btn ${statusFilter === k ? 'active' : ''}" onclick="setStatusFilter('${k}')">
+          <span>${lbl}</span>
+          <span style="opacity:0.72;font-size:12px;">${c[k]}</span>
+        </button>
+      `).join('');
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return state.items
+        .filter(it => it.category === activeTab)
+        .filter(it => statusFilter === 'all' || it.status === statusFilter)
+        .filter(it => feelingFilter === 'all' || it.feeling === feelingFilter)
+        .filter(it => {
+          if (!q) return true;
+          const hay = [it.title, it.creator, it.year, it.note, ...(it.tags || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => {
+          // Sort by date (or year fallback) desc, then createdAt desc
+          const da = a.date || (a.year ? `${a.year}-00-00` : '');
+          const db = b.date || (b.year ? `${b.year}-00-00` : '');
+          if (da !== db) return db.localeCompare(da);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+    }
+
+    function itemStatusOrFeelingBadge(it) {
+      if (it.status === 'wish') return `<span class="badge badge-wish">想睇</span>`;
+      if (it.status === 'watching') return `<span class="badge badge-watching">睇緊</span>`;
+      if (it.status === 'dropped') return `<span class="badge badge-dropped">棄坑</span>`;
+      if (it.feeling && FEELING_META[it.feeling]) {
+        const f = FEELING_META[it.feeling];
+        return `<span class="badge ${f.cls}">${f.short}</span>`;
+      }
+      return `<span class="badge badge-good">已睇</span>`;
+    }
+
+    function renderLibrary() {
+      const container = document.getElementById('library-container');
+      const items = getFilteredItems();
+      const meta = CAT_META[activeTab];
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>暫時未有符合條件嘅${meta.label}紀錄</h3>
+            <p>撳「＋ 新增」記低你睇過或者想睇嘅${meta.label}，又或者將上面「本週推介」放入想睇清單。</p>
+            <button type="button" class="btn-primary" onclick="openEditorModal()">＋ 新增${meta.label}</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeTab === 'book') {
+        // Style B Editorial Note List + Vertical Book Cover on left
+        container.innerHTML = `
+          <div class="book-list">
+            ${items.map(it => {
+              const metaBits = [it.creator, it.year, it.date].filter(Boolean).join(' · ');
+              return `
+                <div class="book-card" role="button" tabindex="0" onclick="handleCardClick(event, '${it.id}')" onkeydown="if(event.key==='Enter')openDetailModal('${it.id}')">
+                  <div class="book-cover-wrap">
+                    ${coverHtml(it, '書')}
+                  </div>
+                  <div class="book-content">
+                    <div class="book-top-row">
+                      <div class="book-title">${esc(it.title)}</div>
+                      ${itemStatusOrFeelingBadge(it)}
+                    </div>
+                    ${metaBits ? `<div class="book-meta">${esc(metaBits)}</div>` : ''}
+                    ${it.note ? `<div class="book-quote">${esc(it.note)}</div>` : ''}
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                      <div class="tag-row">
+                        ${(it.tags || []).slice(0, 4).map(t => `<span class="tag-chip">#${esc(t)}</span>`).join('')}
+                      </div>
+                      ${(it.status === 'wish' || it.status === 'watching') ? `
+                        <button type="button" class="quick-done-btn" onclick="event.stopPropagation(); markDoneQuick('${it.id}')">✓ 睇完寫感想</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        // Style C Light Poster Grid for Movies & Anime
+        container.innerHTML = `
+          <div class="poster-grid">
+            ${items.map(it => `
+              <div class="poster-card" role="button" tabindex="0" onclick="handleCardClick(event, '${it.id}')" onkeydown="if(event.key==='Enter')openDetailModal('${it.id}')">
+                <div class="poster-media">
+                  ${coverHtml(it, meta.label)}
+                  <div class="poster-overlay-top">
+                    ${it.year ? `<span class="poster-year-pill">${esc(it.year)}</span>` : '<span></span>'}
+                    ${itemStatusOrFeelingBadge(it)}
+                  </div>
+                </div>
+                <div class="poster-body">
+                  <div class="poster-title">${esc(it.title)}</div>
+                  ${it.creator ? `<div class="poster-creator">${esc(it.creator)}</div>` : ''}
+                  ${it.note ? `<div class="poster-note">${esc(it.note)}</div>` : ''}
+                  <div class="poster-footer">
+                    <span style="font-size:11.5px;color:var(--ink-muted);">${esc(it.date || (it.tags && it.tags[0] ? '#' + it.tags[0] : ''))}</span>
+                    ${(it.status === 'wish' || it.status === 'watching') ? `
+                      <button type="button" class="quick-done-btn" onclick="event.stopPropagation(); markDoneQuick('${it.id}')">✓ 已睇</button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function handleCardClick(e, id) {
+      // Allow copying text freely without triggering modal
+      if (window.getSelection && window.getSelection().toString().trim()) return;
+      openDetailModal(id);
+    }
+
+    /* ============================================================
+       TAB & FILTER ACTIONS
+       ============================================================ */
+    function switchTab(cat) {
+      activeTab = cat;
+      statusFilter = 'all';
+      renderAll();
+    }
+
+    function setStatusFilter(st) {
+      statusFilter = st;
+      renderStatusPills();
+      renderLibrary();
+    }
+
+    function onFeelingFilter(val) {
+      feelingFilter = val;
+      renderLibrary();
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val;
+      renderLibrary();
+    }
+
+    function clearSampleItems() {
+      state.items = state.items.filter(it => !it.isSample);
+      saveState();
+      renderAll();
+      showToast('已清空示範資料，開始建立你嘅清單！');
+    }
+
+    /* ============================================================
+       WEEKLY PICK ACTIONS (ACCEPT -> WISHLIST / SWAP -> REJECT)
+       ============================================================ */
+    function recordPickHistory(pick, action, swapReason) {
+      const idx = state.pickHistory.findIndex(h => h.pickId === pick.id);
+      const entry = {
+        pickId: pick.id,
+        category: pick.category,
+        title: pick.title,
+        action: action,
+        swapReason: swapReason || '',
+        decidedAt: new Date().toISOString()
+      };
+      if (idx >= 0) state.pickHistory[idx] = entry;
+      else state.pickHistory.unshift(entry);
+    }
+
+    function acceptWeeklyPick(cat) {
+      const pick = state.weeklyPicks && state.weeklyPicks.picks && state.weeklyPicks.picks[cat];
+      if (!pick) return;
+
+      if (pick.decision === 'accepted') {
+        // Toggle off: revert to pending (keep wishlist item safe unless user deletes it)
+        pick.decision = 'pending';
+        recordPickHistory(pick, 'pending', '');
+        saveState();
+        renderAll();
+        showToast('已取消標記');
+        return;
+      }
+
+      // Check if title already exists in library
+      let existing = state.items.find(it => it.category === cat && it.title.toLowerCase() === pick.title.toLowerCase());
+      if (!existing) {
+        const newItem = normalizeItem({
+          id: uid(),
+          category: cat,
+          title: pick.title,
+          creator: pick.creator,
+          year: pick.year,
+          status: 'wish',
+          feeling: '',
+          date: '',
+          tags: pick.tags || [],
+          note: pick.reason ? `【每週推介】${pick.reason}` : '',
+          cover: pick.cover || '',
+          createdAt: Date.now(),
+          isSample: false
+        });
+        state.items.unshift(newItem);
+        pick.addedItemId = newItem.id;
+      } else {
+        pick.addedItemId = existing.id;
+      }
+
+      pick.decision = 'accepted';
+      pick.swapReason = '';
+      recordPickHistory(pick, 'accepted', '');
+      saveState();
+      renderAll();
+      showToast(`已將《${pick.title}》放入想睇清單！`);
+    }
+
+    function watchedWeeklyPick(cat) {
+      const pick = state.weeklyPicks && state.weeklyPicks.picks && state.weeklyPicks.picks[cat];
+      if (!pick) return;
+
+      if (pick.decision === 'watched') {
+        pick.decision = 'pending';
+        recordPickHistory(pick, 'pending', '');
+        saveState();
+        renderAll();
+        showToast('已取消標記（資料庫內嘅紀錄會保留）');
+        return;
+      }
+
+      let existing = state.items.find(it =>
+        (pick.addedItemId && it.id === pick.addedItemId) ||
+        (it.category === cat && it.title.toLowerCase() === pick.title.toLowerCase())
+      );
+
+      if (existing) {
+        existing.status = 'done';
+        if (!existing.date) existing.date = todayISO();
+        if (!existing.cover && pick.cover) existing.cover = pick.cover;
+        if (!existing.creator && pick.creator) existing.creator = pick.creator;
+        if (!existing.year && pick.year) existing.year = pick.year;
+        pick.addedItemId = existing.id;
+      } else {
+        const newItem = normalizeItem({
+          id: uid(),
+          category: cat,
+          title: pick.title,
+          creator: pick.creator,
+          year: pick.year,
+          status: 'done',
+          feeling: '',
+          date: todayISO(),
+          tags: pick.tags || [],
+          note: '',
+          cover: pick.cover || '',
+          createdAt: Date.now(),
+          isSample: false
+        });
+        state.items.unshift(newItem);
+        pick.addedItemId = newItem.id;
+      }
+
+      pick.decision = 'watched';
+      pick.swapReason = '';
+      recordPickHistory(pick, 'watched', '');
+      saveState();
+      renderAll();
+      showToast(`已將《${pick.title}》放入資料庫（已睇）！`);
+    }
+
+    function setWatchedPickFeeling(cat, feelingKey) {
+      const pick = state.weeklyPicks && state.weeklyPicks.picks && state.weeklyPicks.picks[cat];
+      if (!pick || !pick.addedItemId) return;
+      const it = state.items.find(x => x.id === pick.addedItemId);
+      if (!it) return;
+      it.feeling = it.feeling === feelingKey ? '' : feelingKey;
+      saveState();
+      renderAll();
+      if (it.feeling && FEELING_META[it.feeling]) {
+        showToast(`已標記為「${FEELING_META[it.feeling].short}」`);
+      }
+    }
+
+    function rejectWeeklyPick(cat) {
+      const pick = state.weeklyPicks && state.weeklyPicks.picks && state.weeklyPicks.picks[cat];
+      if (!pick) return;
+
+      if (pick.decision === 'rejected') {
+        pick.decision = 'pending';
+        pick.swapReason = '';
+        recordPickHistory(pick, 'pending', '');
+        saveState();
+        renderWeeklySpotlight();
+        showToast('已復原呢個推介');
+        return;
+      }
+
+      pick.decision = 'rejected';
+      recordPickHistory(pick, 'rejected', pick.swapReason || '');
+      saveState();
+      renderWeeklySpotlight();
+      showToast('收到！下星期五 6:00 會幫你換過套');
+    }
+
+    function setSwapReason(cat, reason) {
+      const pick = state.weeklyPicks && state.weeklyPicks.picks && state.weeklyPicks.picks[cat];
+      if (!pick) return;
+      pick.swapReason = pick.swapReason === reason ? '' : reason;
+      recordPickHistory(pick, 'rejected', pick.swapReason);
+      saveState();
+      renderWeeklySpotlight();
+    }
+
+    /* ============================================================
+       DETAIL MODAL & QUICK MARK-DONE
+       ============================================================ */
+    function openDetailModal(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      const meta = CAT_META[it.category];
+      const stMeta = STATUS_META[it.status] || STATUS_META.done;
+      const fMeta = it.feeling && FEELING_META[it.feeling] ? FEELING_META[it.feeling] : null;
+      const subBits = [it.creator, it.year].filter(Boolean).join(' · ');
+
+      document.getElementById('detail-sheet').innerHTML = `
+        <div class="modal-head">
+          <h2>${meta.icon} ${esc(it.title)}</h2>
+          <button class="close-btn" onclick="closeModal('detail-modal')" aria-label="關閉">×</button>
+        </div>
+
+        <div class="detail-hero">
+          <div class="detail-cover">
+            ${coverHtml(it, meta.label)}
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;">
+            ${subBits ? `<div style="font-size:13.5px;color:var(--ink-secondary);">${esc(subBits)}</div>` : ''}
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <span class="badge ${stMeta.cls}">${stMeta.label}</span>
+              ${fMeta ? `<span class="badge ${fMeta.cls}">${fMeta.label}</span>` : ''}
+            </div>
+            ${it.date ? `<div style="font-size:12.5px;color:var(--ink-muted);">記錄日期：${esc(it.date)}</div>` : ''}
+            ${it.tags && it.tags.length ? `
+              <div class="tag-row">
+                ${it.tags.map(t => `<span class="tag-chip">#${esc(t)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <div style="margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--ink-secondary);">觀 / 讀後感與備忘</div>
+        <div class="detail-note-box">${it.note ? esc(it.note) : '<span style="color:var(--ink-muted);">暫時未寫感想，撳下面「編輯」隨時記低。</span>'}</div>
+
+        <div class="modal-footer">
+          ${(it.status === 'wish' || it.status === 'watching') ? `
+            <button type="button" class="btn-primary" onclick="closeModal('detail-modal'); markDoneQuick('${it.id}')">✓ 標記已睇並寫感想</button>
+          ` : '<span></span>'}
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" class="btn-secondary" onclick="closeModal('detail-modal'); openEditorModal('${it.id}')">編輯</button>
+            <button type="button" class="btn-secondary" onclick="closeModal('detail-modal')">關閉</button>
+          </div>
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    function markDoneQuick(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      openEditorModal(id, { forceStatus: 'done', focusNote: true });
+    }
+
+    /* ============================================================
+       ADD / EDIT MODAL
+       ============================================================ */
+    function openEditorModal(id, opts) {
+      opts = opts || {};
+      editingId = id || null;
+      const it = editingId ? state.items.find(x => x.id === editingId) : null;
+      clearTimeout(titleLookupTimer);
+      lookupSeq++;
+      lookupCandidates = [];
+      lookupIndex = -1;
+      lastLookupKey = '';
+      autoFilled = { creator: false, year: false, tags: false, cover: false };
+
+      document.getElementById('editor-heading').textContent = it ? '編輯紀錄' : '新增紀錄';
+      document.getElementById('btn-delete-item').classList.toggle('hidden', !it);
+      document.getElementById('lookup-results').classList.add('hidden');
+      document.getElementById('lookup-results').innerHTML = '';
+      document.getElementById('lookup-status').textContent = it ? '唔啱心水可以撳「🔄 換封面」幫你搵過另一張' : '輸入作品名後會自動上網搵封面同基本資料';
+
+      setFormCat(it ? it.category : activeTab);
+      setFormStatus(opts.forceStatus || (it ? it.status : (statusFilter === 'wish' ? 'wish' : 'done')));
+      setFormFeeling(it ? (it.feeling || '') : (opts.forceStatus === 'done' ? 'good' : ''));
+
+      document.getElementById('f-title').value = it ? it.title : '';
+      document.getElementById('f-creator').value = it ? it.creator : '';
+      document.getElementById('f-year').value = it ? it.year : '';
+      document.getElementById('f-date').value = it ? (it.date || (opts.forceStatus === 'done' ? todayISO() : '')) : (formStatus === 'done' ? todayISO() : '');
+      document.getElementById('f-tags').value = it ? (it.tags || []).join(', ') : '';
+      document.getElementById('f-note').value = it ? it.note : '';
+      document.getElementById('f-cover').value = it ? it.cover : '';
+      renderFormCoverPreview();
+
+      openModal('editor-modal');
+      setTimeout(() => {
+        if (opts.focusNote) document.getElementById('f-note').focus();
+        else if (!it) document.getElementById('f-title').focus();
+      }, 120);
+    }
+
+    function setFormCat(cat) {
+      const prevCat = formCat;
+      formCat = cat;
+      const meta = CAT_META[cat];
+      document.getElementById('lbl-creator').textContent = meta.creatorLabel;
+      document.getElementById('f-title').placeholder = meta.searchHint;
+      document.querySelectorAll('#form-cat-choices .choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderFormCoverPreview();
+      if (prevCat !== cat && document.getElementById('editor-modal').classList.contains('open')) {
+        const titleVal = document.getElementById('f-title').value.trim();
+        if (titleVal.length >= 2) {
+          lookupCandidates = [];
+          lookupIndex = -1;
+          lastLookupKey = '';
+          runAutoLookup(false);
+        }
+      }
+    }
+
+    function markFieldManual(field) {
+      autoFilled[field] = false;
+    }
+
+    function onEditorTitleInput() {
+      renderFormCoverPreview();
+      clearTimeout(titleLookupTimer);
+      const q = document.getElementById('f-title').value.trim();
+      if (q.length < 2) {
+        document.getElementById('lookup-status').textContent = '輸入作品名後會自動上網搵封面同基本資料';
+        document.getElementById('lookup-results').classList.add('hidden');
+        return;
+      }
+      document.getElementById('lookup-status').textContent = '⏳ 準備自動搵封面同資料…';
+      titleLookupTimer = setTimeout(() => runAutoLookup(false), 650);
+    }
+
+    async function runAutoLookup(showStripAndAdvance) {
+      const q = document.getElementById('f-title').value.trim();
+      if (!q) {
+        if (showStripAndAdvance) showToast('請先輸入電影、動畫或書名');
+        return;
+      }
+
+      const key = `${formCat}::${q.toLowerCase()}`;
+      const btn = document.getElementById('btn-fetch-meta');
+      const statusEl = document.getElementById('lookup-status');
+
+      // If already fetched for this exact title+category and user clicked「換封面」, cycle immediately!
+      if (showStripAndAdvance && key === lastLookupKey && lookupCandidates.length > 0) {
+        lookupIndex = (lookupIndex + 1) % lookupCandidates.length;
+        applyCandidateAt(lookupIndex, true);
+        renderLookupStrip();
+        return;
+      }
+
+      const mySeq = ++lookupSeq;
+      btn.disabled = true;
+      btn.textContent = '搵緊…';
+      statusEl.textContent = '✨ 正在自動上網搵封面同基本資料…';
+
+      const results = await fetchCoverCandidates(formCat, q);
+      if (mySeq !== lookupSeq) return; // stale request
+
+      btn.disabled = false;
+      btn.textContent = '🔄 換封面';
+      lastLookupKey = key;
+      lookupCandidates = results;
+
+      if (!results.length) {
+        statusEl.textContent = '暫時搵唔到封面，可以試下打英文原名／縮短名稱，或保留簡約封面。';
+        document.getElementById('lookup-results').classList.add('hidden');
+        return;
+      }
+
+      // If user clicked「換封面」on an item that already has a cover, jump to a DIFFERENT cover immediately
+      const currentCover = document.getElementById('f-cover').value.trim();
+      let startIdx = 0;
+      if (showStripAndAdvance && currentCover) {
+        const altIdx = results.findIndex(r => r.cover && r.cover !== currentCover);
+        if (altIdx >= 0) startIdx = altIdx;
+      }
+
+      lookupIndex = startIdx;
+      applyCandidateAt(lookupIndex, showStripAndAdvance);
+      if (showStripAndAdvance && results.length > 1) {
+        renderLookupStrip();
+      } else {
+        document.getElementById('lookup-results').classList.add('hidden');
+      }
+    }
+
+    function cycleCoverCandidate() {
+      runAutoLookup(true);
+    }
+
+    function applyCandidateAt(idx, forceCover) {
+      const r = lookupCandidates[idx];
+      if (!r) return;
+
+      const creatorEl = document.getElementById('f-creator');
+      const yearEl = document.getElementById('f-year');
+      const tagsEl = document.getElementById('f-tags');
+      const coverEl = document.getElementById('f-cover');
+
+      if (r.creator && (!creatorEl.value.trim() || autoFilled.creator)) {
+        creatorEl.value = r.creator;
+        autoFilled.creator = true;
+      }
+      if (r.year && (!yearEl.value.trim() || autoFilled.year)) {
+        yearEl.value = r.year;
+        autoFilled.year = true;
+      }
+      if (r.tags && r.tags.length && (!tagsEl.value.trim() || autoFilled.tags)) {
+        tagsEl.value = r.tags.join(', ');
+        autoFilled.tags = true;
+      }
+      if (r.cover && (forceCover || !coverEl.value.trim() || autoFilled.cover)) {
+        coverEl.value = r.cover;
+        autoFilled.cover = true;
+      }
+
+      renderFormCoverPreview();
+      const total = lookupCandidates.length;
+      document.getElementById('lookup-status').textContent =
+        total > 1
+          ? `✓ 已自動填入封面同資料（第 ${idx + 1} / ${total} 張 · 唔啱心水可再撳「🔄 換封面」）`
+          : '✓ 已自動填入封面同資料';
+    }
+
+    function renderLookupStrip() {
+      const listEl = document.getElementById('lookup-results');
+      if (lookupCandidates.length <= 1) {
+        listEl.classList.add('hidden');
+        return;
+      }
+      listEl.innerHTML = lookupCandidates.map((r, i) => `
+        <button type="button" class="lookup-card" style="${i === lookupIndex ? 'border-color:var(--sage);box-shadow:0 0 0 2px var(--sage-soft);' : ''}" onclick="selectLookupCandidate(${i})">
+          <img class="lookup-thumb" src="${esc(r.cover)}" alt="${esc(r.title)}" loading="lazy" />
+          <div class="lookup-meta">
+            <div class="lookup-name">${esc(r.title)}</div>
+            <div class="lookup-sub">${esc([r.year, r.creator].filter(Boolean).join(' · ') || '點選套用')}</div>
+          </div>
+        </button>
+      `).join('');
+      listEl.classList.remove('hidden');
+    }
+
+    function selectLookupCandidate(idx) {
+      lookupIndex = idx;
+      applyCandidateAt(idx, true);
+      renderLookupStrip();
+    }
+
+    async function enrichItemInBackground(itemId) {
+      if (!navigator.onLine) return;
+      const it = state.items.find(x => x.id === itemId);
+      if (!it || (it.cover && it.creator && it.year)) return;
+      const results = await fetchCoverCandidates(it.category, it.title);
+      if (!results.length) return;
+      const best = results[0];
+      let changed = false;
+      if (!it.cover && best.cover) { it.cover = best.cover; changed = true; }
+      if (!it.creator && best.creator) { it.creator = best.creator; changed = true; }
+      if (!it.year && best.year) { it.year = best.year; changed = true; }
+      if ((!it.tags || !it.tags.length) && best.tags && best.tags.length) { it.tags = best.tags; changed = true; }
+      if (changed) {
+        saveState();
+        renderAll();
+      }
+    }
+
+    function setFormStatus(st) {
+      formStatus = st;
+      document.querySelectorAll('#form-status-choices .choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === st);
+      });
+      // Auto-fill today's date when marking done if empty
+      const dateEl = document.getElementById('f-date');
+      if (st === 'done' && !dateEl.value) dateEl.value = todayISO();
+      // Dim feeling selector slightly if wishlist (still usable if desired)
+      document.getElementById('feeling-field-wrap').style.opacity = st === 'wish' ? '0.55' : '1';
+    }
+
+    function setFormFeeling(f) {
+      formFeeling = formFeeling === f ? '' : f;
+      document.querySelectorAll('#form-feeling-choices .choice-btn').forEach(btn => {
+        btn.classList.remove('active', 'active-ochre', 'active-terra');
+        if (btn.dataset.feeling === formFeeling) {
+          if (f === 'masterpiece') btn.classList.add('active-ochre');
+          else if (f === 'nope') btn.classList.add('active-terra');
+          else btn.classList.add('active');
+        }
+      });
+    }
+
+    function renderFormCoverPreview() {
+      const url = document.getElementById('f-cover').value.trim();
+      const title = document.getElementById('f-title').value.trim() || CAT_META[formCat].label;
+      document.getElementById('f-cover-preview').innerHTML = coverHtml({ title, cover: url }, CAT_META[formCat].label);
+    }
+
+    function saveEditorItem() {
+      const title = document.getElementById('f-title').value.trim();
+      if (!title) {
+        showToast('請先輸入名稱');
+        document.getElementById('f-title').focus();
+        return;
+      }
+
+      const payload = normalizeItem({
+        id: editingId || uid(),
+        category: formCat,
+        title: title,
+        creator: document.getElementById('f-creator').value.trim(),
+        year: document.getElementById('f-year').value.trim(),
+        status: formStatus,
+        feeling: formStatus === 'wish' ? '' : formFeeling,
+        date: document.getElementById('f-date').value.trim(),
+        tags: document.getElementById('f-tags').value.split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        note: document.getElementById('f-note').value.trim(),
+        cover: document.getElementById('f-cover').value.trim(),
+        createdAt: editingId ? ((state.items.find(x => x.id === editingId) || {}).createdAt || Date.now()) : Date.now(),
+        isSample: false
+      });
+
+      if (editingId) {
+        const idx = state.items.findIndex(x => x.id === editingId);
+        if (idx >= 0) state.items[idx] = payload;
+        else state.items.unshift(payload);
+      } else {
+        state.items.unshift(payload);
+      }
+
+      activeTab = payload.category;
+      saveState();
+      closeModal('editor-modal');
+      renderAll();
+      showToast(editingId ? '已更新紀錄' : `已新增《${payload.title}》`);
+      // If user saved quickly before debounce completed, enrich cover & metadata automatically in background
+      if (!payload.cover || !payload.creator || !payload.year) {
+        enrichItemInBackground(payload.id);
+      }
+    }
+
+    function deleteEditingItem() {
+      if (!editingId) return;
+      const it = state.items.find(x => x.id === editingId);
+      if (!confirm(`確定要刪除《${it ? it.title : ''}》？`)) return;
+      state.items = state.items.filter(x => x.id !== editingId);
+      saveState();
+      closeModal('editor-modal');
+      renderAll();
+      showToast('已刪除紀錄');
+    }
+
+    /* ============================================================
+       PORTABLE DATABASE: CSV (UTF-8 BOM), MARKDOWN, JSON EXPORT/IMPORT
+       ============================================================ */
+    function csvEscape(val) {
+      const s = String(val == null ? '' : val);
+      if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function buildCSVString() {
+      const headers = ['ID', '分類', '名稱', '作者/導演', '年份', '狀態', '感覺評價', '記錄日期', '標籤', '觀/讀後感', '封面網址', '建立時間'];
+      const rows = [headers.map(csvEscape).join(',')];
+
+      state.items.forEach(it => {
+        const catZh = (CAT_META[it.category] && CAT_META[it.category].label) || it.category;
+        const statusZh = (STATUS_META[it.status] && STATUS_META[it.status].label) || it.status;
+        const feelingZh = (it.feeling && FEELING_META[it.feeling]) ? FEELING_META[it.feeling].short : '';
+        rows.push([
+          it.id,
+          catZh,
+          it.title,
+          it.creator,
+          it.year,
+          statusZh,
+          feelingZh,
+          it.date,
+          (it.tags || []).join('; '),
+          it.note,
+          it.cover,
+          new Date(it.createdAt || Date.now()).toISOString().slice(0, 10)
+        ].map(csvEscape).join(','));
+      });
+      // UTF-8 BOM so Excel / Numbers opens Traditional Chinese cleanly
+      return '\uFEFF' + rows.join('\r\n');
+    }
+
+    function buildMarkdownString() {
+      const lines = [`# Leisure 觀影閱讀錄`, '', `匯出日期：${todayISO()}（共 ${state.items.length} 項）`, ''];
+      for (const cat of ['movie', 'anime', 'book']) {
+        const meta = CAT_META[cat];
+        const catItems = state.items.filter(it => it.category === cat);
+        lines.push(`## ${meta.icon} ${meta.label}（${catItems.length}）`, '');
+        if (!catItems.length) {
+          lines.push('_暫無紀錄_', '');
+          continue;
+        }
+        catItems.forEach(it => {
+          const st = (STATUS_META[it.status] && STATUS_META[it.status].label) || it.status;
+          const fl = (it.feeling && FEELING_META[it.feeling]) ? ` · ${FEELING_META[it.feeling].label}` : '';
+          const metaInfo = [it.creator, it.year, it.date].filter(Boolean).join(' / ');
+          lines.push(`### ${it.title}（${st}${fl}）`);
+          if (metaInfo) lines.push(`- 資料：${metaInfo}`);
+          if (it.tags && it.tags.length) lines.push(`- 標籤：${it.tags.map(t => '#' + t).join(' ')}`);
+          if (it.note) {
+            lines.push('');
+            it.note.split('\n').forEach(l => lines.push(`> ${l}`));
+          }
+          lines.push('');
+        });
+      }
+      return lines.join('\n');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportCSV() {
+      downloadFile(`leisure-db-${todayISO()}.csv`, buildCSVString(), 'text/csv;charset=utf-8');
+      showToast('已下載 CSV 檔案（可用 Excel / Sheets 開啟）');
+    }
+
+    function exportMarkdown() {
+      downloadFile(`leisure-notes-${todayISO()}.md`, buildMarkdownString(), 'text/markdown;charset=utf-8');
+      showToast('已下載 Markdown 筆記檔');
+    }
+
+    function exportJSON() {
+      downloadFile(`leisure-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+      showToast('已下載 JSON 完整備份');
+    }
+
+    function triggerImport() {
+      document.getElementById('import-file-input').click();
+    }
+
+    function parseCSVText(text) {
+      const clean = text.replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+          else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else cell += ch;
+        }
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    function handleImportFile(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = String(reader.result || '');
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            if (!Array.isArray(parsed.items)) throw new Error('JSON 缺少 items 欄位');
+            if (!confirm(`將會匯入 ${parsed.items.length} 筆紀錄（會覆蓋目前本機紀錄），確定繼續？`)) return;
+            state = {
+              ...createDefaultState(),
+              ...parsed,
+              items: parsed.items.map(normalizeItem)
+            };
+          } else {
+            const rows = parseCSVText(text).filter(r => r.some(c => c.trim()));
+            if (rows.length < 2) throw new Error('CSV 內容為空');
+            const catRev = { '電影': 'movie', 'movie': 'movie', '動畫': 'anime', 'anime': 'anime', '書': 'book', 'book': 'book' };
+            const stRev = { '想睇': 'wish', 'wish': 'wish', '睇緊': 'watching', 'watching': 'watching', '已睇': 'done', 'done': 'done', '棄坑': 'dropped', 'dropped': 'dropped' };
+            const flRev = { '神作': 'masterpiece', 'masterpiece': 'masterpiece', '幾好睇': 'good', 'good': 'good', '普通': 'ok', 'ok': 'ok', '唔啱睇': 'nope', 'nope': 'nope' };
+
+            const imported = rows.slice(1).map(cols => normalizeItem({
+              id: cols[0] || uid(),
+              category: catRev[(cols[1] || '').trim()] || 'movie',
+              title: (cols[2] || '').trim(),
+              creator: (cols[3] || '').trim(),
+              year: (cols[4] || '').trim(),
+              status: stRev[(cols[5] || '').trim()] || 'done',
+              feeling: flRev[(cols[6] || '').trim()] || '',
+              date: (cols[7] || '').trim(),
+              tags: (cols[8] || '').split(/[;,，、]/).map(s => s.trim()).filter(Boolean),
+              note: cols[9] || '',
+              cover: (cols[10] || '').trim(),
+              isSample: false
+            })).filter(it => it.title);
+
+            if (!imported.length) throw new Error('未能喺 CSV 讀取到有效作品');
+            if (!confirm(`從 CSV 讀取到 ${imported.length} 筆紀錄，按「確定」會合併加入目前清單。`)) return;
+            const existingIds = new Set(state.items.map(i => i.id));
+            imported.forEach(it => {
+              if (!existingIds.has(it.id)) state.items.unshift(it);
+            });
+          }
+          saveState();
+          renderAll();
+          hydrateMissingCovers();
+          closeModal('settings-modal');
+          showToast('匯入成功！正在背景自動補齊封面…');
+        } catch (err) {
+          alert('匯入失敗：' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function copyTasteSummary() {
+      const lines = ['以下係我嘅電影 / 動畫 / 書品味清單，請就住我嘅喜好推介新作品俾我（電影、動畫、書各 1 套）：', ''];
+      for (const cat of ['movie', 'anime', 'book']) {
+        const meta = CAT_META[cat];
+        const items = state.items.filter(i => i.category === cat && !i.isSample);
+        const src = items.length ? items : state.items.filter(i => i.category === cat);
+        lines.push(`【${meta.label}】`);
+        src.forEach(i => {
+          const st = (STATUS_META[i.status] && STATUS_META[i.status].label) || i.status;
+          const fl = (i.feeling && FEELING_META[i.feeling]) ? `｜${FEELING_META[i.feeling].short}` : '';
+          const note = i.note ? `｜感想：${i.note.replace(/\s+/g, ' ')}` : '';
+          lines.push(`- ${i.title}（${st}${fl}）${note}`);
+        });
+        lines.push('');
+      }
+      const rejected = (state.pickHistory || []).filter(h => h.action === 'rejected');
+      if (rejected.length) {
+        lines.push('【近期換走咗嘅推介（避免重覆或同類）】');
+        rejected.slice(0, 12).forEach(h => {
+          lines.push(`- ${h.title}${h.swapReason ? '（原因：' + h.swapReason + '）' : ''}`);
+        });
+      }
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('已複製品味摘要！');
+      }).catch(() => {
+        showToast('請手動複製或匯出 Markdown');
+      });
+    }
+
+    /* ============================================================
+       GITHUB SECRET GIST TWO-WAY AUTO-SYNC (iOS SAFARI HARDENED)
+       ============================================================ */
+    function openSettingsModal() {
+      const cfg = loadSyncConfig();
+      document.getElementById('sync-token').value = cfg.token;
+      document.getElementById('sync-gist-id').value = cfg.gistId;
+      updateSyncDetailMsg();
+      openModal('settings-modal');
+    }
+
+    function handlePairingPaste(rawVal) {
+      const norm = String(rawVal || '').replace(/｜/g, '|');
+      if (norm.includes('|')) {
+        const parts = norm.split('|');
+        const tok = sanitizeToken(parts[0]);
+        const gid = sanitizeToken(parts[1]);
+        if (tok && gid) {
+          document.getElementById('sync-token').value = tok;
+          document.getElementById('sync-gist-id').value = gid;
+          showToast('已自動拆分 Token 同 Gist ID');
+        }
+      }
+    }
+
+    function renderSyncIndicator(statusOverride) {
+      const cfg = loadSyncConfig();
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      dot.classList.remove('ok', 'syncing', 'err');
+
+      if (!cfg.token) {
+        label.textContent = '資料庫';
+        return;
+      }
+      if (statusOverride === 'syncing') {
+        dot.classList.add('syncing');
+        label.textContent = '同步中';
+      } else if (statusOverride === 'err') {
+        dot.classList.add('err');
+        label.textContent = '同步異常';
+      } else {
+        dot.classList.add('ok');
+        label.textContent = '已同步';
+      }
+    }
+
+    function updateSyncDetailMsg(customMsg) {
+      const el = document.getElementById('sync-detail-msg');
+      if (!el) return;
+      if (customMsg) {
+        el.textContent = customMsg;
+        return;
+      }
+      const cfg = loadSyncConfig();
+      if (cfg.token && cfg.gistId) {
+        el.textContent = `已連線至 Secret Gist（ID: ${cfg.gistId.slice(0, 8)}…），變更會自動備份 JSON ＋ CSV。`;
+      } else {
+        el.textContent = '目前資料存於此裝置本機瀏覽器。填入 GitHub Token 即可開啟跨裝置自動同步。';
+      }
+    }
+
+    function scheduleCloudPush() {
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.gistId) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => pushToGist(), 750);
+    }
+
+    async function saveAndSyncGist() {
+      const tok = sanitizeToken(document.getElementById('sync-token').value);
+      const gid = sanitizeToken(document.getElementById('sync-gist-id').value);
+
+      if (!tok) {
+        showToast('請先填入 GitHub Token');
+        return;
+      }
+
+      const prevCfg = loadSyncConfig();
+      const isLinkingExisting = Boolean(gid && gid !== prevCfg.gistId);
+
+      saveSyncConfig({ token: tok, gistId: gid });
+      renderSyncIndicator('syncing');
+      updateSyncDetailMsg('連線中…');
+
+      try {
+        if (!gid) {
+          // Device 1: Auto-create private Secret Gist with BOTH JSON + CSV
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              'Authorization': 'Bearer ' + tok,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              description: 'Leisure Personal Media Database (JSON + CSV)',
+              public: false,
+              files: {
+                'leisure-db.json': { content: JSON.stringify(state, null, 2) },
+                'leisure-db.csv': { content: buildCSVString() }
+              }
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status + '（請檢查 Token 是否已勾選 gist 權限）');
+          const created = await res.json();
+          saveSyncConfig({ token: tok, gistId: created.id });
+          document.getElementById('sync-gist-id').value = created.id;
+          renderSyncIndicator('ok');
+          updateSyncDetailMsg('✓ 已自動建立私人 Secret Gist 並完成首次備份！');
+          showToast('雲端同步已啟用！');
+        } else {
+          // Device 2 or existing Gist: preferRemote on fresh link
+          await syncFromGist(isLinkingExisting);
+        }
+      } catch (err) {
+        renderSyncIndicator('err');
+        updateSyncDetailMsg('同步失敗：' + err.message);
+        showToast('同步失敗，請檢查 Token');
+      }
+    }
+
+    async function pushToGist() {
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.gistId || isSyncing) return;
+      isSyncing = true;
+      renderSyncIndicator('syncing');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': 'Bearer ' + cfg.token,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            files: {
+              'leisure-db.json': { content: JSON.stringify(state, null, 2) },
+              'leisure-db.csv': { content: buildCSVString() }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        renderSyncIndicator('ok');
+        updateSyncDetailMsg('✓ 已自動同步至雲端（' + new Date().toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' }) + '）');
+      } catch (err) {
+        renderSyncIndicator('err');
+        updateSyncDetailMsg('推送失敗：' + err.message);
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function syncFromGist(preferRemote) {
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.gistId) {
+        if (preferRemote) showToast('請先設定 GitHub Token 同 Gist ID');
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+      renderSyncIndicator('syncing');
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}?t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: {
+            'Authorization': 'Bearer ' + cfg.token,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const gist = await res.json();
+        const file = gist.files && gist.files['leisure-db.json'];
+
+        if (file && file.content) {
+          const remote = JSON.parse(file.content);
+          const remoteTs = remote.updatedAt || 0;
+          const localTs = state.updatedAt || 0;
+
+          if (preferRemote || remoteTs > localTs) {
+            state = {
+              ...createDefaultState(),
+              ...remote,
+              items: Array.isArray(remote.items) ? remote.items.map(normalizeItem) : []
+            };
+            localStorage.setItem(DB_KEY, JSON.stringify(state));
+            renderAll();
+            hydrateMissingCovers();
+            updateSyncDetailMsg('✓ 已從雲端拉取最新資料');
+            if (preferRemote) showToast('已從雲端拉取最新紀錄！');
+          } else if (localTs > remoteTs) {
+            isSyncing = false;
+            await pushToGist();
+            return;
+          } else {
+            updateSyncDetailMsg('✓ 雲端與本機資料一致');
+          }
+        } else {
+          isSyncing = false;
+          await pushToGist();
+          return;
+        }
+        renderSyncIndicator('ok');
+      } catch (err) {
+        renderSyncIndicator('err');
+        updateSyncDetailMsg('拉取失敗：' + err.message);
+        if (preferRemote) showToast('拉取失敗：' + err.message);
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function copyPairingCode() {
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.gistId) {
+        showToast('請先成功連線一次先有配對碼');
+        return;
+      }
+      const code = `${cfg.token}|${cfg.gistId}`;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast('已複製配對碼（TOKEN|GIST_ID），去另一部機貼上即完成！');
+      }).catch(() => {
+        prompt('複製以下配對碼到另一部裝置貼上：', code);
+      });
+    }
+
+    function disconnectSync() {
+      if (!confirm('解除雲端同步連線？（本機紀錄會保留，唔會刪除）')) return;
+      localStorage.removeItem(SYNC_KEY);
+      document.getElementById('sync-token').value = '';
+      document.getElementById('sync-gist-id').value = '';
+      renderSyncIndicator();
+      updateSyncDetailMsg('已解除雲端連線。');
+      showToast('已解除雲端同步');
+    }
+
+    /* ============================================================
+       MODAL HELPERS & LIFECYCLE
+       ============================================================ */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Pull latest cloud data (including Friday 18:00 weekly picks!) whenever returning to app
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncFromGist(false);
+      }
+    });
+
+    // Boot
+    renderAll();
+    hydrateMissingCovers();
+    syncFromGist(false);
+  </script>
+</body>
+</html>
